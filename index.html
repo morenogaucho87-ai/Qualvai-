@@ -1,0 +1,1345 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#12071f">
+  <meta name="description" content="qualvai. — duelos de fotos para descobrir qual foto postar: Instagram, Facebook, WhatsApp, namoro, trabalho ou Natal e Ano Novo.">
+  <title>qualvai. — qual foto vai?</title>
+      <style>
+:root{
+  --bg:#12071f; --bg2:#1c0b33; --card:#221040; --card2:#2a1450;
+  --text:#f7f2ff; --muted:#c4b5e0; --accent:#ff3d8a; --accent2:#ffb020;
+  --gold:#ffd34d; --ok:#2ee6a8; --danger:#ff5d5d; --border:#3d2070;
+  --radius:18px; --nav-h:68px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  background:radial-gradient(900px 500px at 80% -10%,#4b1470 0,transparent 60%),
+             radial-gradient(700px 420px at -10% 10%,#5c1030 0,transparent 55%),var(--bg);
+  color:var(--text); min-height:100vh; padding-bottom:calc(var(--nav-h) + 18px);
+}
+a{color:var(--accent2)}
+.hidden{display:none!important}
+.muted{color:var(--muted)} .small{font-size:.85rem}
+
+/* Topo */
+.topbar{
+  position:sticky; top:0; z-index:30; display:flex; align-items:center; justify-content:space-between;
+  padding:12px 16px; background:rgba(18,7,31,.88); backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--border);
+}
+.logo{font-size:1.55rem; font-weight:900; letter-spacing:-.5px; color:var(--text); text-decoration:none}
+.logo span,.welcome-logo span{color:var(--accent)}
+.top-actions{display:flex; gap:8px; align-items:center}
+.pill{
+  border:1px solid var(--border); background:var(--card); color:var(--text);
+  border-radius:999px; padding:8px 14px; font-weight:700; cursor:pointer; font-size:.95rem;
+}
+.coin-pill{background:linear-gradient(135deg,#4a2c00,#6b4200); border-color:#8a5c00; color:var(--gold)}
+.icon-btn{
+  border:1px solid var(--border); background:var(--card); color:var(--text);
+  width:40px; height:40px; border-radius:50%; cursor:pointer; font-size:1.05rem;
+}
+.banner{
+  margin:14px auto 0; max-width:760px; padding:14px 16px; border-radius:var(--radius);
+  background:#4a3200; border:1px solid var(--accent2); color:#ffe9b3; line-height:1.45;
+}
+.toast{
+  position:fixed; left:50%; transform:translateX(-50%); bottom:calc(var(--nav-h) + 14px); z-index:60;
+  background:#0d2b1f; color:#b9ffe2; border:1px solid var(--ok); padding:12px 18px;
+  border-radius:999px; font-weight:700; max-width:92vw; text-align:center; box-shadow:0 10px 30px rgba(0,0,0,.45);
+}
+.toast.error{background:#3d0d14; color:#ffd3d3; border-color:var(--danger)}
+
+main{max-width:760px; margin:0 auto; padding:18px 14px 8px}
+.view{display:none} .view.active{display:block; animation:fade .25s ease}
+@keyframes fade{from{opacity:0; transform:translateY(6px)}to{opacity:1; transform:none}}
+.hero{padding:10px 4px 4px}
+.hero h1{font-size:2.2rem; margin:.1em 0; letter-spacing:-1px}
+.hero p{color:var(--muted); line-height:1.55; margin:.4em 0}
+.section-head{display:flex; align-items:center; justify-content:space-between; margin:18px 2px 10px}
+.section-head h2{margin:0; font-size:1.35rem}
+.ghost-btn{background:none; border:1px solid var(--border); color:var(--muted); border-radius:999px; padding:7px 13px; cursor:pointer; font-weight:600}
+
+.card{background:linear-gradient(180deg,var(--card2),var(--card)); border:1px solid var(--border); border-radius:var(--radius); padding:18px; margin:14px 0}
+.primary-btn{
+  background:linear-gradient(135deg,var(--accent),#ff7a3d); color:#fff; border:0; cursor:pointer;
+  font-weight:800; font-size:1rem; padding:13px 20px; border-radius:14px; width:100%;
+}
+.primary-btn:disabled{opacity:.55; cursor:wait}
+.primary-btn.big{font-size:1.08rem; padding:16px}
+.secondary-btn{
+  background:var(--card); color:var(--text); border:1px solid var(--border); cursor:pointer;
+  font-weight:700; padding:13px 20px; border-radius:14px; width:100%;
+}
+.auth-actions{display:grid; gap:10px; margin-top:6px}
+
+.field{display:block; margin:14px 0}
+.field>span{display:block; font-weight:700; margin-bottom:7px}
+.field input[type=text],.field input[type=email],.field input[type=password],
+.field select,.field textarea{
+  width:100%; padding:13px 14px; border-radius:12px; border:1px solid var(--border);
+  background:#170a2e; color:var(--text); font-size:1rem; font-family:inherit;
+}
+.field input[type=file]{width:100%; color:var(--muted); padding:10px 0}
+.objective-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(96px,1fr)); gap:10px}
+.objective-card{
+  border:2px solid var(--border); border-radius:16px; padding:14px 8px; text-align:center;
+  cursor:pointer; background:#170a2e; display:flex; flex-direction:column; gap:3px; align-items:center;
+}
+.objective-card input{position:absolute; opacity:0; pointer-events:none}
+.objective-card:has(input:checked){border-color:var(--accent); background:#33104a; box-shadow:0 0 0 3px rgba(255,61,138,.25)}
+.obj-emoji{font-size:1.7rem}
+.objective-card small{color:var(--muted); font-size:.72rem; line-height:1.3}
+.question-preview{font-size:1.05rem; font-weight:700; color:var(--accent2); margin:4px 2px 0}
+.file-preview{display:grid; grid-template-columns:repeat(4,1fr); gap:8px; margin:8px 0}
+.file-preview img{width:100%; aspect-ratio:3/4; object-fit:cover; border-radius:12px; border:1px solid var(--border)}
+
+/* Duelos */
+.duel-list{display:grid; gap:18px}
+.duel-card{
+  background:linear-gradient(180deg,var(--card2),var(--card)); border:1px solid var(--border);
+  border-radius:22px; padding:16px; overflow:hidden;
+}
+.duel-card.highlighted{border:2px solid var(--gold); box-shadow:0 0 24px rgba(255,211,77,.25)}
+.duel-head{display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-bottom:6px}
+.badge{font-size:.78rem; font-weight:800; padding:5px 10px; border-radius:999px; background:#170a2e; border:1px solid var(--border)}
+.badge.gold{background:linear-gradient(135deg,#6b4200,#a86e00); color:#ffe9a8; border-color:var(--gold)}
+.duel-title{font-size:1.12rem; font-weight:800; margin:4px 0 2px}
+.duel-question{color:var(--muted); margin:0 0 12px}
+.duel-owner{color:var(--muted); font-size:.85rem}
+.photo-grid{display:grid; grid-template-columns:1fr 1fr; gap:10px}
+.photo-grid.count-3{grid-template-columns:1fr 1fr 1fr}
+.photo-grid.count-4{grid-template-columns:1fr 1fr}
+.photo-option{position:relative; border:3px solid transparent; border-radius:16px; overflow:hidden; padding:0; background:#170a2e; cursor:pointer}
+.photo-option img{width:100%; aspect-ratio:3/4; object-fit:cover; display:block}
+.photo-option.voted{border-color:var(--ok)}
+.photo-option.winner{border-color:var(--gold)}
+.photo-meta{
+  position:absolute; left:0; right:0; bottom:0; padding:22px 10px 8px; text-align:left;
+  background:linear-gradient(transparent,rgba(0,0,0,.82)); color:#fff; font-weight:800; font-size:.95rem;
+}
+.photo-meta small{display:block; font-weight:600; color:#e8defc; font-size:.78rem}
+.crown{position:absolute; top:8px; right:10px; font-size:1.6rem; filter:drop-shadow(0 2px 4px rgba(0,0,0,.6))}
+.vote-bar{height:8px; background:#170a2e; border-radius:99px; margin-top:6px; overflow:hidden}
+.vote-bar i{display:block; height:100%; background:linear-gradient(90deg,var(--accent),var(--accent2)); border-radius:99px}
+.reason-box{margin-top:14px; background:#170a2e; border:1px solid var(--border); border-radius:16px; padding:13px}
+.reason-box p{margin:0 0 10px; font-weight:700}
+.reason-chips{display:flex; flex-wrap:wrap; gap:8px}
+.chip{
+  border:1.5px solid var(--border); background:var(--card); color:var(--text); cursor:pointer;
+  padding:9px 15px; border-radius:999px; font-weight:700; font-size:.95rem;
+}
+.chip.selected{border-color:var(--ok); background:#0d2b1f; color:#b9ffe2}
+.duel-actions{display:flex; gap:10px; margin-top:14px; flex-wrap:wrap}
+.duel-actions button{flex:1; min-width:130px}
+.comments{margin-top:14px; border-top:1px solid var(--border); padding-top:12px}
+.comment{padding:8px 0; border-bottom:1px dashed #33205c}
+.comment strong{color:var(--accent2)}
+.comment-form{display:flex; gap:8px; margin-top:10px}
+.comment-form input{flex:1; padding:11px 13px; border-radius:12px; border:1px solid var(--border); background:#170a2e; color:var(--text); font-size:1rem}
+.comment-form button{width:auto; padding:11px 16px}
+.empty-state{text-align:center; padding:36px 18px; color:var(--muted)}
+.empty-state .big-emoji{font-size:3rem; display:block; margin-bottom:10px}
+
+/* Resultado / notas */
+.result-box{margin-top:14px; background:#170a2e; border:1px solid var(--gold); border-radius:16px; padding:15px}
+.result-box h3{margin:0 0 4px; color:var(--gold)}
+.notes-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(96px,1fr)); gap:10px; margin:12px 0}
+.note{background:var(--card); border:1px solid var(--border); border-radius:14px; padding:12px 6px; text-align:center}
+.note .note-value{font-size:1.55rem; font-weight:900; color:var(--accent2)}
+.note .note-name{font-weight:700; font-size:.85rem; text-transform:capitalize}
+.note small{color:var(--muted); font-size:.72rem; display:block; margin-top:2px}
+.highlight-options{display:grid; grid-template-columns:repeat(auto-fit,minmax(96px,1fr)); gap:10px; margin-top:10px}
+.highlight-option{
+  border:2px solid var(--border); background:#170a2e; color:var(--text); border-radius:16px;
+  padding:13px 6px; cursor:pointer; text-align:center; font-family:inherit;
+}
+.highlight-option strong{display:block; font-size:.95rem}
+.highlight-option .cost{color:var(--gold); font-weight:900; font-size:1.05rem}
+.highlight-option small{color:var(--muted)}
+
+/* Perfil / loja */
+.wallet-grid{display:grid; grid-template-columns:repeat(2,1fr); gap:10px; margin:12px 0}
+.wallet-stat{background:#170a2e; border:1px solid var(--border); border-radius:16px; padding:15px; text-align:center}
+.wallet-stat .value{font-size:1.6rem; font-weight:900}
+.wallet-stat small{color:var(--muted); font-weight:600}
+.profile-actions{display:grid; gap:10px; margin-top:14px}
+.store-warning{background:#4a3200; border:1px solid var(--accent2); color:#ffe9b3; border-radius:14px; padding:12px 14px; line-height:1.45; margin:12px 0}
+.package{display:flex; align-items:center; gap:12px; background:#170a2e; border:1px solid var(--border); border-radius:16px; padding:14px; margin:10px 0}
+.package .coins{font-size:1.25rem; font-weight:900; color:var(--gold); white-space:nowrap}
+.package .info{flex:1}
+.package .info small{color:var(--muted); display:block}
+.package-actions{display:grid; gap:8px}
+.package-actions a,.package-actions button{
+  text-align:center; text-decoration:none; font-weight:800; border-radius:12px; padding:11px 14px; font-size:.92rem;
+}
+.pay-link{background:#00b1ea; color:#fff; border:0; cursor:pointer; font-family:inherit}
+.pay-link:disabled{opacity:.6; cursor:wait}
+
+/* Navegação inferior */
+.bottom-nav{
+  position:fixed; left:0; right:0; bottom:0; z-index:30; height:var(--nav-h);
+  display:grid; grid-template-columns:repeat(5,1fr);
+  background:rgba(18,7,31,.95); backdrop-filter:blur(10px); border-top:1px solid var(--border);
+  padding-bottom:env(safe-area-inset-bottom);
+}
+.bottom-nav button{
+  background:none; border:0; color:var(--muted); cursor:pointer; font-weight:700; font-size:.72rem;
+  display:flex; flex-direction:column; align-items:center; justify-content:center; gap:3px; font-family:inherit;
+}
+.bottom-nav button span{font-size:1.35rem}
+.bottom-nav button.active{color:var(--accent)}
+.bottom-nav .create-nav span{
+  background:linear-gradient(135deg,var(--accent),#ff7a3d); color:#fff; width:42px; height:42px;
+  border-radius:50%; display:grid; place-items:center; font-size:1.5rem; margin-top:-16px;
+  box-shadow:0 8px 20px rgba(255,61,138,.45);
+}
+
+/* Modais */
+.modal-backdrop{
+  position:fixed; inset:0; z-index:50; background:rgba(5,0,12,.78);
+  display:flex; align-items:flex-end; justify-content:center; padding:0;
+}
+.modal{
+  position:relative; background:linear-gradient(180deg,var(--card2),var(--card));
+  border:1px solid var(--border); border-radius:26px 26px 0 0; padding:26px 22px 30px;
+  width:100%; max-width:560px; max-height:92vh; overflow-y:auto;
+}
+@media(min-width:640px){
+  .modal-backdrop{align-items:center; padding:20px}
+  .modal{border-radius:26px}
+}
+.modal h2{margin:.1em 0 .4em}
+.modal-close{
+  position:absolute; top:14px; right:14px; width:38px; height:38px; border-radius:50%;
+  border:1px solid var(--border); background:#170a2e; color:var(--text); cursor:pointer; font-size:1rem;
+}
+.welcome{text-align:left}
+.welcome-logo{font-size:2.4rem; font-weight:900; letter-spacing:-1px}
+.welcome-list{line-height:1.5; padding-left:4px; list-style:none}
+.welcome-list li{margin:12px 0}
+.rank-row{display:flex; align-items:center; gap:12px; padding:6px 2px}
+.rank-pos{font-size:1.3rem; font-weight:900; color:var(--accent2); min-width:34px; text-align:center}
+.legal-body{max-height:55vh; overflow-y:auto; padding-right:4px; line-height:1.5}
+.legal-body p{margin:0 0 12px}
+
+.icon-btn{position:relative}
+.news-dot{position:absolute;top:2px;right:2px;width:10px;height:10px;border-radius:50%;background:#ff3d8a;border:2px solid #1c0b33}
+
+</style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="logo" href="#" data-nav="arena" aria-label="qualvai. — início">qualvai<span>.</span></a>
+    <div class="top-actions">
+      <button class="pill coin-pill" id="coinPill" type="button" title="Suas moedas">🪙 <strong id="coinBalance">0</strong></button>
+      <button class="icon-btn" id="newsBtn" type="button" title="Novidades" aria-label="Ver novidades">🔔<span class="news-dot hidden" id="newsDot"></span></button>
+      <button class="icon-btn" id="feedbackBtn" type="button" title="Feedback: sugestões e reclamações" aria-label="Enviar feedback">📣</button>
+      <button class="pill" id="authBtn" type="button">Entrar</button>
+    </div>
+  </header>
+
+  <div class="banner hidden" id="setupBanner" role="alert"></div>
+  <div class="toast hidden" id="toast" role="status" aria-live="polite"></div>
+
+  <main id="app">
+    <!-- ARENA -->
+    <section class="view active" id="view-arena">
+      <div class="hero">
+        <h1>Qual foto vai?</h1>
+        <p>Vote na melhor foto conforme o objetivo. Votar rende <strong>2 moedas</strong>, marcar o motivo rende <strong>+1</strong> e comentar rende <strong>1</strong>.</p>
+      </div>
+      <div class="section-head">
+        <h2>Arena</h2>
+        <button class="ghost-btn" id="refreshArena" type="button">↻ Atualizar</button>
+      </div>
+      <div id="arenaList" class="duel-list"><p class="muted">Carregando duelos…</p></div>
+    </section>
+
+    <!-- EM ALTA -->
+    <section class="view" id="view-alta">
+      <div class="section-head"><h2>🔥 Em alta</h2></div>
+      <p class="muted">Os duelos com mais votos agora. Duelos destacados aparecem primeiro.</p>
+      <div id="altaList" class="duel-list"></div>
+    </section>
+
+    <!-- CRIAR -->
+    <section class="view" id="view-criar">
+      <div class="section-head"><h2>Criar duelo</h2></div>
+      <div id="createGate" class="card hidden">
+        <h3>Entre para criar seu duelo</h3>
+        <p class="muted">Você pode ver a Arena sem conta. Para criar duelo, votar e comentar, crie sua conta gratuita.</p>
+        <button class="primary-btn" type="button" data-open-auth>Criar conta / Entrar</button>
+      </div>
+      <form id="createForm" class="card">
+        <label class="field">
+          <span>Para que é a foto? (objetivo)</span>
+          <div class="objective-grid" id="objectiveGrid">
+            <label class="objective-card"><input type="radio" name="objective" value="instagram" checked><span class="obj-emoji">📸</span><strong>Instagram</strong><small>estilo · qualidade · impacto</small></label>
+            <label class="objective-card"><input type="radio" name="objective" value="namoro"><span class="obj-emoji">💘</span><strong>Namoro</strong><small>confiante · autêntica · divertida</small></label>
+            <label class="objective-card"><input type="radio" name="objective" value="trabalho"><span class="obj-emoji">💼</span><strong>Trabalho</strong><small>confiança · profissionalismo · simpatia</small></label>
+            <label class="objective-card"><input type="radio" name="objective" value="facebook"><span class="obj-emoji">👍</span><strong>Facebook</strong><small>estilo · qualidade · simpatia</small></label>
+            <label class="objective-card"><input type="radio" name="objective" value="whatsapp"><span class="obj-emoji">💬</span><strong>WhatsApp</strong><small>clareza · simpatia · confiança</small></label>
+            <label class="objective-card"><input type="radio" name="objective" value="natal"><span class="obj-emoji">🎄</span><strong>Natal e Ano Novo</strong><small>clima de festa · alegria · qualidade</small></label>
+          </div>
+        </label>
+        <p class="question-preview" id="questionPreview"></p>
+        <label class="field">
+          <span>Título do duelo (opcional)</span>
+          <input type="text" id="duelTitle" maxlength="80" placeholder="Ex.: Qual foto uso no perfil?">
+        </label>
+        <label class="field">
+          <span>Fotos (de 2 a 4)</span>
+          <input type="file" id="duelFiles" accept="image/*" multiple>
+          <small class="muted">Use fotos suas ou que você tenha permissão para publicar. Máx. 5 MB por foto.</small>
+        </label>
+        <div id="filePreview" class="file-preview"></div>
+        <button class="primary-btn" id="createSubmit" type="submit">Publicar duelo</button>
+        <p class="muted small">Ao publicar, você confirma que as fotos são suas ou você tem permissão, que ninguém nelas é menor de idade e que não há nudez nem conteúdo ofensivo. Fotos denunciadas podem ser escondidas e removidas.</p>
+      </form>
+    </section>
+
+    <!-- MEUS DUELOS -->
+    <section class="view" id="view-meus">
+      <div class="section-head"><h2>Meus duelos</h2></div>
+      <div id="myDuelsList" class="duel-list"></div>
+    </section>
+
+    <!-- PERFIL -->
+    <section class="view" id="view-perfil">
+      <div class="section-head"><h2>Perfil</h2></div>
+      <div id="profileContent"></div>
+    </section>
+    <p class="muted small" style="text-align:center;padding:18px 0 8px">
+      <a href="#" data-open-legal="termos">Termos de Uso</a> ·
+      <a href="#" data-open-legal="privacidade">Política de Privacidade</a>
+    </p>
+  </main>
+
+  <nav class="bottom-nav" aria-label="Navegação principal">
+    <button type="button" data-nav="arena" class="active"><span>⚔️</span>Arena</button>
+    <button type="button" data-nav="alta"><span>🔥</span>Em alta</button>
+    <button type="button" data-nav="criar" class="create-nav"><span>＋</span>Criar</button>
+    <button type="button" data-nav="meus"><span>🖼️</span>Meus duelos</button>
+    <button type="button" data-nav="perfil"><span>👤</span>Perfil</button>
+  </nav>
+
+  <!-- BOAS-VINDAS -->
+  <div class="modal-backdrop hidden" id="welcomeModal" role="dialog" aria-modal="true" aria-labelledby="welcomeTitle">
+    <div class="modal welcome">
+      <div class="welcome-logo">qualvai<span>.</span></div>
+      <h2 id="welcomeTitle">Bem-vindo(a) à qualvai. 👋</h2>
+      <p>Não sabe qual foto postar? Coloque de 2 a 4 fotos em duelo, escolha o objetivo — <strong>Instagram, Facebook, WhatsApp, namoro, trabalho ou Natal e Ano Novo</strong> — e a galera vota na melhor.</p>
+      <ul class="welcome-list">
+        <li>⚔️ <strong>Vote</strong> nos duelos e ganhe <strong>2 moedas</strong> por voto.</li>
+        <li>💬 Marque o <strong>motivo</strong> do voto e ganhe <strong>+1 moeda</strong> — é o motivo que gera as notas do resultado.</li>
+        <li>🏆 No resultado, veja a foto vencedora com <strong>3 notas</strong> do porquê ela ganhou.</li>
+        <li>⭐ Use moedas para <strong>destacar seu duelo</strong> e receber mais votos.</li>
+      </ul>
+      <button class="primary-btn big" id="welcomeStart" type="button">Começar a votar</button>
+    </div>
+  </div>
+
+  <!-- NOVIDADES -->
+  <div class="modal-backdrop hidden" id="newsModal" role="dialog" aria-modal="true" aria-labelledby="newsTitle">
+    <div class="modal welcome">
+      <div class="welcome-logo">qualvai<span>.</span></div>
+      <h2 id="newsTitle">✨ Novidades da qualvai.</h2>
+      <ul class="welcome-list" id="newsList"></ul>
+      <button class="primary-btn big" id="newsOk" type="button">Entendi!</button>
+    </div>
+  </div>
+
+  <!-- LOGIN / CADASTRO -->
+  <div class="modal-backdrop hidden" id="authModal" role="dialog" aria-modal="true" aria-labelledby="authTitle">
+    <div class="modal">
+      <button class="modal-close" type="button" data-close-modal aria-label="Fechar">✕</button>
+      <h2 id="authTitle">Entrar na qualvai.</h2>
+      <p class="muted">Conta gratuita com e-mail e senha. É ela que guarda seus duelos e moedas.</p>
+      <form id="authForm">
+        <label class="field"><span>Seu nome (só no cadastro)</span>
+          <input type="text" id="authName" maxlength="40" autocomplete="name" placeholder="Como quer aparecer">
+        </label>
+        <label class="field"><span>E-mail</span>
+          <input type="email" id="authEmail" required autocomplete="email" placeholder="voce@email.com">
+        </label>
+        <label class="field"><span>Senha</span>
+          <input type="password" id="authPassword" required minlength="6" autocomplete="current-password" placeholder="Mínimo 6 caracteres">
+        </label>
+        <div class="auth-actions">
+          <button class="primary-btn" type="submit" id="loginSubmit">Entrar</button>
+          <button class="secondary-btn" type="button" id="signupSubmit">Criar conta</button>
+        </div>
+        <p class="muted small" id="authHint">Se o cadastro pedir confirmação, abra seu e-mail e confirme antes de entrar.</p>
+        <p class="muted small">Ao criar conta, você confirma que tem 18 anos ou mais e concorda com os <a href="#" data-open-legal="termos">Termos de Uso</a> e a <a href="#" data-open-legal="privacidade">Política de Privacidade</a>.</p>
+      </form>
+    </div>
+  </div>
+
+
+  <!-- TERMOS E PRIVACIDADE -->
+  <div class="modal-backdrop hidden" id="legalModal" role="dialog" aria-modal="true" aria-labelledby="legalTitle">
+    <div class="modal">
+      <button class="modal-close" type="button" data-close-modal aria-label="Fechar">✕</button>
+      <h2 id="legalTitle">Termos de Uso</h2>
+      <div id="legalBody" class="legal-body"></div>
+      <div class="auth-actions">
+        <button class="secondary-btn" type="button" data-open-legal="termos">Termos de Uso</button>
+        <button class="secondary-btn" type="button" data-open-legal="privacidade">Privacidade</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- FEEDBACK -->
+  <div class="modal-backdrop hidden" id="feedbackModal" role="dialog" aria-modal="true" aria-labelledby="feedbackTitle">
+    <div class="modal">
+      <button class="modal-close" type="button" data-close-modal aria-label="Fechar">✕</button>
+      <h2 id="feedbackTitle">📣 Feedback</h2>
+      <p class="muted">Sugestões, reclamações e problemas vão direto para a equipe da qualvai.</p>
+      <form id="feedbackForm">
+        <label class="field"><span>Tipo</span>
+          <select id="feedbackType">
+            <option value="sugestao">Sugestão</option>
+            <option value="reclamacao">Reclamação</option>
+            <option value="problema">Problema</option>
+            <option value="elogio">Elogio</option>
+          </select>
+        </label>
+        <label class="field"><span>Assunto</span>
+          <select id="feedbackTopic">
+            <option value="duelos">Duelos e votação</option>
+            <option value="moedas">Moedas e compras</option>
+            <option value="destaque">Destaque</option>
+            <option value="conta">Perfil e conta</option>
+            <option value="outro">Outro</option>
+          </select>
+        </label>
+        <label class="field"><span>Avaliação (opcional)</span>
+          <select id="feedbackRating">
+            <option value="">Sem nota</option>
+            <option value="5">★★★★★</option><option value="4">★★★★</option>
+            <option value="3">★★★</option><option value="2">★★</option><option value="1">★</option>
+          </select>
+        </label>
+        <label class="field"><span>Mensagem</span>
+          <textarea id="feedbackMessage" required maxlength="1000" rows="4" placeholder="Conta pra gente…"></textarea>
+        </label>
+        <button class="primary-btn" type="submit">Enviar feedback</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- LOJA -->
+  <div class="modal-backdrop hidden" id="storeModal" role="dialog" aria-modal="true" aria-labelledby="storeTitle">
+    <div class="modal">
+      <button class="modal-close" type="button" data-close-modal aria-label="Fechar">✕</button>
+      <h2 id="storeTitle">🪙 Comprar moedas</h2>
+      <p class="muted">Moedas servem para destacar seu duelo: Impulso 30 · Destaque 50 · Super destaque 120.</p>
+      <div class="store-warning">✅ Pagamento confirmado pelo Mercado Pago cai <strong>automaticamente</strong> na sua carteira, em instantes. Pix e boleto podem levar um pouco mais.</div>
+      <div id="storePackages"></div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script>
+"use strict";
+/* qualvai. v1 real — Cloudflare Pages (estático) + Supabase (Auth, banco, fotos).
+   A chave abaixo é a PUBLICÁVEL (feita para ir no navegador). A segurança de
+   verdade está nas políticas RLS e nas funções RPC do supabase-schema.sql:
+   o navegador nunca credita moedas sozinho. */
+const SUPABASE_URL = "https://rkibxofonfpdxacrcwiu.supabase.co";
+const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_1_-_VZXdv2J_bPYdfeqKgg_JutS5jmS";
+
+const OBJECTIVES = {
+  instagram: { label: "Instagram", emoji: "📸", question: "Qual foto vai melhor no Instagram?",
+               reasons: ["estilo", "qualidade", "impacto"] },
+  namoro:    { label: "Namoro", emoji: "💘", question: "Qual foto passa mais confiança pra namoro?",
+               reasons: ["confiante", "autêntica", "divertida"] },
+  trabalho:  { label: "Trabalho", emoji: "💼", question: "Qual foto passa mais confiança pra trabalho?",
+               reasons: ["confiança", "profissionalismo", "simpatia"] },
+  facebook:  { label: "Facebook", emoji: "👍", question: "Qual foto vai melhor no Facebook?",
+               reasons: ["estilo", "qualidade", "simpatia"] },
+  whatsapp:  { label: "WhatsApp", emoji: "💬", question: "Qual foto fica melhor no perfil do WhatsApp?",
+               reasons: ["clareza", "simpatia", "confiança"] },
+  natal:     { label: "Natal e Ano Novo", emoji: "🎄", question: "Qual foto vai melhor no Natal e Ano Novo?",
+               reasons: ["clima de festa", "alegria", "qualidade"] },
+};
+const HIGHLIGHTS = [
+  { tier: "impulso", name: "Impulso", coins: 30, label: "6 horas" },
+  { tier: "destaque", name: "Destaque", coins: 50, label: "24 horas" },
+  { tier: "super", name: "Super destaque", coins: 120, label: "3 dias" },
+];
+const PACKAGES = [
+  { coins: 50, price: "R$ 2,90" },
+  { coins: 150, price: "R$ 6,90" },
+  { coins: 400, price: "R$ 14,90" },
+  { coins: 1000, price: "R$ 29,90" },
+];
+// Pagamento automático: a Edge Function cria a compra no servidor e
+// devolve o endereço do Checkout Pro do Mercado Pago. As moedas só caem
+// quando o Mercado Pago confirma o pagamento para o servidor (webhook).
+const CHECKOUT_URL = SUPABASE_URL + "/functions/v1/Mercado-pago/checkout";
+
+const $ = (sel) => document.querySelector(sel);
+const $$ = (sel) => [...document.querySelectorAll(sel)];
+
+let sb = null;
+let user = null;
+let profile = null;
+let wallet = { balance: 0, earned: 0, spent: 0, level: 1 };
+let duels = [];           // duelos com fotos + estatísticas
+let myVotes = new Map();  // duel_id -> { photo_id, reason }
+let backendReady = true;
+let openComments = new Set();
+
+function esc(s) {
+  return String(s ?? "").replace(/[&<>"']/g, (c) =>
+    ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+}
+let toastTimer = null;
+function toast(msg, isError = false) {
+  const el = $("#toast");
+  el.textContent = msg;
+  el.classList.toggle("error", isError);
+  el.classList.remove("hidden");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.add("hidden"), 4200);
+}
+function isSetupError(err) {
+  const m = String(err?.message || err || "").toLowerCase();
+  return m.includes("does not exist") || m.includes("pgrst205") || m.includes("pgrst202") ||
+         m.includes("schema cache") || m.includes("relation") || m.includes("bucket not found");
+}
+function showSetupBanner() {
+  backendReady = false;
+  const b = $("#setupBanner");
+  b.innerHTML = "🛠️ <strong>Quase lá:</strong> o banco de dados ainda não foi configurado. " +
+    "Cole o arquivo <strong>supabase-schema.sql</strong> no SQL Editor do Supabase e recarregue a página. " +
+    "Enquanto isso, você pode conhecer o aplicativo.";
+  b.classList.remove("hidden");
+}
+function friendlyError(err, fallback) {
+  if (isSetupError(err)) { showSetupBanner(); return "O banco ainda não foi configurado (falta colar o SQL)."; }
+  return err?.message || fallback || "Algo deu errado. Tente de novo.";
+}
+
+/* ---------- Navegação ---------- */
+function showView(name) {
+  $$(".view").forEach((v) => v.classList.toggle("active", v.id === "view-" + name));
+  $$(".bottom-nav button").forEach((b) => b.classList.toggle("active", b.dataset.nav === name));
+  window.scrollTo({ top: 0, behavior: "smooth" });
+  if (name === "meus") renderMyDuels();
+  if (name === "perfil") renderProfile();
+  if (name === "alta") renderAlta();
+  if (name === "criar") renderCreateGate();
+}
+document.addEventListener("click", (e) => {
+  const nav = e.target.closest("[data-nav]");
+  if (nav) { e.preventDefault(); showView(nav.dataset.nav); }
+  if (e.target.closest("[data-open-auth]")) openModal("#authModal");
+  if (e.target.closest("[data-close-modal]")) e.target.closest(".modal-backdrop").classList.add("hidden");
+});
+$$(".modal-backdrop").forEach((m) => m.addEventListener("click", (e) => {
+  if (e.target === m && m.id !== "welcomeModal") m.classList.add("hidden");
+}));
+function openModal(sel) { $(sel).classList.remove("hidden"); }
+function closeModal(sel) { $(sel).classList.add("hidden"); }
+
+/* ---------- Boas-vindas ---------- */
+function maybeShowWelcome() {
+  if (!localStorage.getItem("qualvai_welcome_seen")) openModal("#welcomeModal");
+}
+$("#welcomeStart").addEventListener("click", () => {
+  localStorage.setItem("qualvai_welcome_seen", "1");
+  markNewsSeen();
+  closeModal("#welcomeModal");
+  showView("arena");
+});
+
+
+/* ---------- Novidades (aviso a cada atualização) ----------
+   A cada atualização do app: troque NEWS_VERSION e os itens de NEWS_ITEMS.
+   Quem já usa vê o aviso uma vez ao abrir; o sino 🔔 mostra de novo quando quiser. */
+const NEWS_VERSION = "2026-12-21-natal";
+const NEWS_ITEMS = [
+  "🎄 <strong>Novo objetivo: Natal e Ano Novo</strong> — coloque suas fotos de festa em duelo e descubra qual postar. Fica até o começo de janeiro!",
+  "🔔 <strong>Aviso de novidades</strong> — agora, sempre que a qualvai. for atualizada, você vê aqui o que mudou.",
+  "🚩 <strong>Denunciar</strong> — viu uma foto imprópria? Toque em Denunciar no duelo e avise a gente.",
+];
+function renderNews() {
+  $("#newsList").innerHTML = NEWS_ITEMS.map((n) => `<li>${n}</li>`).join("");
+  const unseen = localStorage.getItem("qualvai_news_seen") !== NEWS_VERSION;
+  $("#newsDot").classList.toggle("hidden", !unseen);
+  return unseen;
+}
+function openNews() { renderNews(); openModal("#newsModal"); }
+function markNewsSeen() {
+  localStorage.setItem("qualvai_news_seen", NEWS_VERSION);
+  $("#newsDot").classList.add("hidden");
+}
+$("#newsBtn").addEventListener("click", openNews);
+$("#newsOk").addEventListener("click", () => { markNewsSeen(); closeModal("#newsModal"); });
+function maybeShowNews() {
+  const unseen = renderNews();
+  if (unseen && localStorage.getItem("qualvai_welcome_seen")) openModal("#newsModal");
+}
+
+/* ---------- Autenticação ---------- */
+$("#authBtn").addEventListener("click", () => {
+  if (user) showView("perfil"); else openModal("#authModal");
+});
+$("#coinPill").addEventListener("click", () => {
+  if (!user) { openModal("#authModal"); toast("Entre para ver e usar suas moedas."); }
+  else openStore();
+});
+$("#authForm").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const email = $("#authEmail").value.trim(), password = $("#authPassword").value;
+  const btn = $("#loginSubmit"); btn.disabled = true;
+  const { error } = await sb.auth.signInWithPassword({ email, password });
+  btn.disabled = false;
+  if (error) return toast(friendlyError(error, "Não consegui entrar. Confira e-mail e senha."), true);
+  closeModal("#authModal"); toast("Bem-vindo(a) de volta! 👋");
+});
+$("#signupSubmit").addEventListener("click", async () => {
+  const email = $("#authEmail").value.trim(), password = $("#authPassword").value;
+  const name = $("#authName").value.trim();
+  if (!email || password.length < 6) return toast("Preencha e-mail e uma senha com 6+ caracteres.", true);
+  const btn = $("#signupSubmit"); btn.disabled = true;
+  const { data, error } = await sb.auth.signUp({
+    email, password, options: { data: { display_name: name || email.split("@")[0] } },
+  });
+  btn.disabled = false;
+  if (error) return toast(friendlyError(error, "Não consegui criar a conta."), true);
+  if (data.session) { closeModal("#authModal"); toast("Conta criada! Bem-vindo(a) à qualvai. 🎉"); }
+  else toast("Conta criada! Confirme pelo e-mail que enviamos e depois entre aqui. 📩");
+});
+async function signOut() {
+  await sb.auth.signOut();
+  toast("Você saiu. Até logo!");
+  showView("arena");
+}
+function requireLogin(action) {
+  if (user) return true;
+  openModal("#authModal");
+  toast(`Crie sua conta gratuita para ${action}.`);
+  return false;
+}
+
+/* ---------- Dados ---------- */
+async function loadProfileAndWallet() {
+  if (!user) { profile = null; wallet = { balance: 0, earned: 0, spent: 0, level: 1 }; updateHeader(); return; }
+  const [{ data: p }, { data: w, error: wErr }] = await Promise.all([
+    sb.from("profiles").select("*").eq("id", user.id).maybeSingle(),
+    sb.rpc("get_my_wallet"),
+  ]);
+  profile = p || { display_name: user.email?.split("@")[0] || "Você" };
+  if (wErr) { if (isSetupError(wErr)) showSetupBanner(); }
+  else if (w) wallet = w;
+  updateHeader();
+}
+function updateHeader() {
+  $("#coinBalance").textContent = wallet.balance ?? 0;
+  $("#authBtn").textContent = user ? (profile?.display_name?.split(" ")[0] || "Perfil") : "Entrar";
+}
+async function loadMyVotes() {
+  myVotes = new Map();
+  if (!user) return;
+  const { data, error } = await sb.from("votes").select("duel_id,photo_id,reason").eq("voter_id", user.id);
+  if (!error && data) data.forEach((v) => myVotes.set(v.duel_id, v));
+}
+async function loadDuels() {
+  const { data, error } = await sb
+    .from("duels")
+    .select("*, duel_photos(id,storage_path,position), profiles:owner_id(display_name)")
+    .eq("status", "active")
+    .order("created_at", { ascending: false })
+    .limit(60);
+  if (error) {
+    if (isSetupError(error)) showSetupBanner();
+    duels = [];
+    renderArena(); renderAlta(); renderMyDuels();
+    return;
+  }
+  duels = (data || []).map((d) => ({
+    ...d,
+    photos: (d.duel_photos || []).sort((a, b) => a.position - b.position),
+    ownerName: d.profiles?.display_name || "Alguém",
+    stats: new Map(), totalVotes: 0, totalReasons: 0,
+  }));
+  if (duels.length) {
+    const { data: stats, error: sErr } = await sb.rpc("get_duel_stats", {
+      p_duel_ids: duels.map((d) => d.id),
+    });
+    if (sErr && isSetupError(sErr)) showSetupBanner();
+    (stats || []).forEach((s) => {
+      const d = duels.find((x) => x.id === s.duel_id);
+      if (!d) return;
+      d.stats.set(s.photo_id, { votes: s.votes, reasons: s.reasons || {} });
+      d.totalVotes += s.votes;
+      d.totalReasons += Object.values(s.reasons || {}).reduce((a, b) => a + b, 0);
+    });
+  }
+  const now = Date.now();
+  duels.sort((a, b) => {
+    const ha = a.highlight_until && new Date(a.highlight_until) > now ? 1 : 0;
+    const hb = b.highlight_until && new Date(b.highlight_until) > now ? 1 : 0;
+    if (ha !== hb) return hb - ha;
+    return new Date(b.created_at) - new Date(a.created_at);
+  });
+  renderArena(); renderAlta(); renderMyDuels();
+  // Recarrega comentários que estavam abertos antes da atualização.
+  [...openComments].forEach((id) => {
+    if (document.querySelector(`[data-comments-box="${id}"]`)) {
+      openComments.delete(id);
+      toggleComments(id);
+    }
+  });
+}
+function photoUrl(photo) {
+  return sb.storage.from("duel-photos").getPublicUrl(photo.storage_path).data.publicUrl;
+}
+function isHighlighted(d) { return d.highlight_until && new Date(d.highlight_until) > new Date(); }
+function highlightRemaining(d) {
+  const ms = new Date(d.highlight_until) - Date.now();
+  if (ms <= 0) return "";
+  const h = Math.floor(ms / 3600000), m = Math.floor((ms % 3600000) / 60000);
+  return h >= 24 ? `${Math.floor(h / 24)}d ${h % 24}h restantes` : h > 0 ? `${h}h ${m}min restantes` : `${m}min restantes`;
+}
+
+/* ---------- Render: cartões de duelo ---------- */
+function duelCard(d, { showResult = false } = {}) {
+  const obj = OBJECTIVES[d.objective] || OBJECTIVES.instagram;
+  const myVote = myVotes.get(d.id);
+  const winner = winnerPhoto(d);
+  const photosHtml = d.photos.map((p) => {
+    const st = d.stats.get(p.id) || { votes: 0, reasons: {} };
+    const pct = d.totalVotes ? Math.round((st.votes / d.totalVotes) * 100) : 0;
+    const voted = myVote?.photo_id === p.id;
+    const isWinner = showResult && winner && winner.id === p.id && d.totalVotes > 0;
+    return `<button type="button" class="photo-option ${voted ? "voted" : ""} ${isWinner ? "winner" : ""}"
+        data-vote="${d.id}" data-photo="${p.id}" aria-label="Votar nesta foto">
+      ${isWinner ? '<span class="crown">👑</span>' : ""}
+      <img src="${esc(photoUrl(p))}" alt="Foto do duelo" loading="lazy">
+      <span class="photo-meta">${d.totalVotes ? pct + "%" : "Toque para votar"}
+        <small>${st.votes} voto(s)${voted ? " · seu voto ✓" : ""}</small>
+        <span class="vote-bar"><i style="width:${pct}%"></i></span>
+      </span>
+    </button>`;
+  }).join("");
+
+  let reasonHtml = "";
+  if (myVote) {
+    const chips = obj.reasons.map((r) =>
+      `<button type="button" class="chip ${myVote.reason === r ? "selected" : ""}"
+        data-reason="${esc(r)}" data-duel="${d.id}">${esc(r)}</button>`).join("");
+    reasonHtml = `<div class="reason-box">
+      <p>${myVote.reason ? "Motivo marcado ✓ (+1 moeda ganha)" : "Por que essa foto? Marque 1 motivo e ganhe +1 moeda:"}</p>
+      <div class="reason-chips">${chips}</div>
+    </div>`;
+  }
+
+  return `<article class="duel-card ${isHighlighted(d) ? "highlighted" : ""}">
+    <div class="duel-head">
+      <span class="badge">${obj.emoji} Objetivo: ${obj.label}</span>
+      ${isHighlighted(d) ? `<span class="badge gold">⭐ Destaque · ${highlightRemaining(d)}</span>` : ""}
+      <span class="duel-owner">por ${esc(d.ownerName)}</span>
+    </div>
+    ${d.title ? `<div class="duel-title">${esc(d.title)}</div>` : ""}
+    <p class="duel-question">${esc(obj.question)}</p>
+    <div class="photo-grid count-${Math.min(d.photos.length, 4)}">${photosHtml}</div>
+    ${reasonHtml}
+    ${showResult ? resultHtml(d, winner) : ""}
+    <div class="duel-actions">
+      <button type="button" class="secondary-btn" data-comments="${d.id}">💬 Comentários (+1 moeda)</button>
+      ${user && d.owner_id !== user.id ? `<button type="button" class="secondary-btn" data-report="${d.id}">🚩 Denunciar</button>` : ""}
+    </div>
+    <div class="comments ${openComments.has(d.id) ? "" : "hidden"}" data-comments-box="${d.id}"></div>
+  </article>`;
+}
+function winnerPhoto(d) {
+  let best = null, bestVotes = -1;
+  d.photos.forEach((p) => {
+    const v = d.stats.get(p.id)?.votes || 0;
+    if (v > bestVotes) { bestVotes = v; best = p; }
+  });
+  return best;
+}
+
+function noteValues(d, winner) {
+  const obj = OBJECTIVES[d.objective] || OBJECTIVES.instagram;
+  const st = d.stats.get(winner.id) || { votes: 0, reasons: {} };
+  const winnerReasons = Object.values(st.reasons).reduce((a, b) => a + b, 0);
+  const real = winnerReasons >= 10;
+  const values = obj.reasons.map((r, i) => {
+    const count = st.reasons[r] || 0;
+    let value;
+    if (real) value = 6 + (count / winnerReasons) * 4;
+    else value = 6.4 + (st.votes / Math.max(d.totalVotes, 1)) * 2 + (((i + 1) * 37 + st.votes * 13) % 10) / 10;
+    return { name: r, count, value: Math.min(10, Math.max(0, value)) };
+  });
+  return { obj, st, winnerReasons, real, values };
+}
+
+function showCardPreview(blob, dataUrl, pct) {
+  document.querySelector("#cardPreview")?.remove();
+  const url = URL.createObjectURL(blob);
+  const wrap = document.createElement("div");
+  wrap.id = "cardPreview";
+  wrap.style.cssText = "position:fixed;inset:0;background:rgba(10,4,20,.92);z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:18px";
+  wrap.innerHTML = `
+    <img src="${url}" alt="Cartão do resultado" style="max-height:68vh;max-width:92vw;border-radius:18px;box-shadow:0 12px 40px rgba(0,0,0,.5)">
+    <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center">
+      <button type="button" class="primary-btn" id="cardShareBtn">📤 Compartilhar</button>
+      <a class="secondary-btn" style="text-align:center;text-decoration:none" href="${url}" download="qualvai-resultado.png">⬇ Baixar cartão</a>
+      <button type="button" class="secondary-btn" id="cardCloseBtn">Fechar</button>
+    </div>
+    <p class="muted small" style="text-align:center;margin:0">Se o compartilhar não abrir, baixe o cartão ou segure o dedo na imagem pra salvar.</p>`;
+  document.body.appendChild(wrap);
+  const close = () => { wrap.remove(); URL.revokeObjectURL(url); };
+  wrap.querySelector("#cardCloseBtn").addEventListener("click", close);
+  wrap.addEventListener("click", (e) => { if (e.target === wrap) close(); });
+  wrap.querySelector("#cardShareBtn").addEventListener("click", async () => {
+    const file = new File([blob], "qualvai-resultado.png", { type: "image/png" });
+    try {
+      if (navigator.canShare && navigator.canShare({ files: [file] })) {
+        await navigator.share({ files: [file], title: "Meu resultado na qualvai.", text: "Minha foto venceu com " + pct + "% na qualvai.! Qual foto vai? https://qualvai.morenogaucho87.workers.dev/" });
+      } else toast("Use o botão Baixar cartão e poste a imagem onde quiser 📸");
+    } catch (err) { if (!err || err.name !== "AbortError") toast("Não consegui abrir o compartilhar. Use Baixar cartão.", true); }
+  });
+}
+
+async function shareResultCard(duelId) {
+  const d = duels.find((x) => x.id === duelId);
+  const winner = d && winnerPhoto(d);
+  if (!d || !winner || d.totalVotes === 0) return toast("Esse duelo ainda não tem votos.", true);
+  const { obj, st, values } = noteValues(d, winner);
+  const pct = Math.round((st.votes / d.totalVotes) * 100);
+  toast("Gerando seu cartão…");
+  try {
+    const img = new Image();
+    img.crossOrigin = "anonymous";
+    await new Promise((resolve, reject) => { img.onload = resolve; img.onerror = reject; img.src = photoUrl(winner); });
+    const W = 1080, H = 1920;
+    const canvas = document.createElement("canvas");
+    canvas.width = W; canvas.height = H;
+    const ctx = canvas.getContext("2d");
+    const grad = ctx.createLinearGradient(0, 0, 0, H);
+    grad.addColorStop(0, "#2a0a4a"); grad.addColorStop(1, "#12071f");
+    ctx.fillStyle = grad; ctx.fillRect(0, 0, W, H);
+    ctx.textAlign = "center";
+    ctx.fillStyle = "#ffffff";
+    ctx.font = "bold 92px system-ui, sans-serif";
+    ctx.fillText("qualvai.", W / 2, 150);
+    ctx.font = "44px system-ui, sans-serif";
+    ctx.fillStyle = "#d9c7ff";
+    ctx.fillText(obj.emoji + " Objetivo: " + obj.label, W / 2, 225);
+    // foto vencedora (recorte central, quadrado arredondado)
+    const px = 90, py = 285, ps = W - 180;
+    ctx.save();
+    ctx.beginPath();
+    ctx.roundRect(px, py, ps, ps, 48);
+    ctx.clip();
+    const scale = Math.max(ps / img.naturalWidth, ps / img.naturalHeight);
+    const dw = img.naturalWidth * scale, dh = img.naturalHeight * scale;
+    ctx.drawImage(img, px + (ps - dw) / 2, py + (ps - dh) / 2, dw, dh);
+    ctx.restore();
+    ctx.fillStyle = "#ffd54d";
+    ctx.font = "bold 76px system-ui, sans-serif";
+    ctx.fillText("🏆 Venceu com " + pct + "%", W / 2, py + ps + 130);
+    ctx.fillStyle = "#ffffff";
+    ctx.font = "42px system-ui, sans-serif";
+    ctx.fillText(d.totalVotes + " voto(s) na qualvai.", W / 2, py + ps + 195);
+    // notas
+    const ny = py + ps + 300, nw = (W - 180 - 40) / 3;
+    values.forEach((n, i) => {
+      const x = 90 + i * (nw + 20);
+      ctx.fillStyle = "rgba(255,255,255,0.10)";
+      ctx.beginPath(); ctx.roundRect(x, ny, nw, 210, 32); ctx.fill();
+      ctx.fillStyle = "#ffffff";
+      ctx.font = "bold 84px system-ui, sans-serif";
+      ctx.fillText(n.value.toFixed(1).replace(".", ","), x + nw / 2, ny + 105);
+      ctx.font = "40px system-ui, sans-serif";
+      ctx.fillStyle = "#d9c7ff";
+      ctx.fillText(n.name, x + nw / 2, ny + 165);
+    });
+    ctx.fillStyle = "#ffffff";
+    ctx.font = "bold 46px system-ui, sans-serif";
+    ctx.fillText("Qual foto vai? Vote na minha!", W / 2, H - 150);
+    ctx.font = "40px system-ui, sans-serif";
+    ctx.fillStyle = "#d9c7ff";
+    ctx.fillText("qualvai.morenogaucho87.workers.dev", W / 2, H - 85);
+    const blob = await new Promise((r) => canvas.toBlob(r, "image/png"));
+    if (!blob) throw new Error("canvas");
+    const dataUrl = canvas.toDataURL("image/png");
+    // No APK novo, a ponte nativa abre o compartilhar do Android direto.
+    if (window.QualvaiAndroid && window.QualvaiAndroid.shareImage) {
+      window.QualvaiAndroid.shareImage(dataUrl, "Minha foto venceu com " + pct + "% na qualvai.! Qual foto vai? https://qualvai.morenogaucho87.workers.dev/");
+      return;
+    }
+    showCardPreview(blob, dataUrl, pct);
+  } catch (err) {
+    if (err && err.name === "AbortError") return;
+    toast("Não consegui gerar o cartão. Tente de novo.", true);
+  }
+}
+function resultHtml(d, winner) {
+  if (!winner || d.totalVotes === 0) {
+    return `<div class="result-box"><h3>🏆 Resultado</h3>
+      <p class="muted">Ainda sem votos. Destaque seu duelo para receber votos mais rápido!</p>
+      ${highlightHtml(d)}</div>`;
+  }
+  const { st, winnerReasons, real, values } = noteValues(d, winner);
+  const pct = Math.round((st.votes / d.totalVotes) * 100);
+  const notes = values.map((n) => `<div class="note"><div class="note-value">${n.value.toFixed(1).replace(".", ",")}</div>
+      <div class="note-name">${esc(n.name)}</div>
+      <small>${real ? n.count + " motivo(s)" : "estimada"}</small></div>`).join("");
+  return `<div class="result-box">
+    <h3>🏆 Poste essa foto!</h3>
+    <p class="muted">Venceu com <strong>${pct}%</strong> de ${d.totalVotes} voto(s) · ${d.totalReasons} motivo(s) no duelo.</p>
+    <div class="notes-grid">${notes}</div>
+    <p class="muted small">${real
+      ? `Notas calculadas dos ${winnerReasons} motivos marcados na foto vencedora.`
+      : `Notas ainda estimadas/simuladas: com 10+ motivos na vencedora (hoje: ${winnerReasons}), elas passam a vir de quem votou.`}</p>
+    <div class="duel-actions">
+      <button type="button" class="primary-btn" data-share-result="${d.id}">📤 Compartilhar resultado</button>
+      <a class="secondary-btn" style="text-align:center;text-decoration:none" href="${esc(photoUrl(winner))}" download target="_blank" rel="noopener">⬇ Baixar foto vencedora</a>
+    </div>
+    ${highlightHtml(d)}
+  </div>`;
+}
+function highlightHtml(d) {
+  const opts = HIGHLIGHTS.map((h) => `
+    <button type="button" class="highlight-option" data-highlight="${h.tier}" data-duel="${d.id}">
+      <strong>${h.name}</strong><span class="cost">🪙 ${h.coins}</span><small>${h.label} no topo</small>
+    </button>`).join("");
+  return `<p style="margin:16px 0 0"><strong>⭐ Destacar meu duelo com moedas</strong>
+    <span class="muted">(saldo: 🪙 ${wallet.balance})</span></p>
+    <div class="highlight-options">${opts}</div>`;
+}
+function emptyState(emoji, title, text) {
+  return `<div class="card empty-state"><span class="big-emoji">${emoji}</span>
+    <h3>${title}</h3><p>${text}</p></div>`;
+}
+function renderArena() {
+  $("#arenaList").innerHTML = duels.length
+    ? duels.map((d) => duelCard(d)).join("")
+    : emptyState("⚔️", "Nenhum duelo ainda",
+        backendReady ? "Seja a primeira pessoa: toque em Criar e coloque suas fotos em duelo!"
+                     : "Assim que o banco for configurado, os duelos aparecem aqui.");
+}
+function renderAlta() {
+  const sorted = [...duels].sort((a, b) =>
+    (isHighlighted(b) - isHighlighted(a)) || (b.totalVotes - a.totalVotes));
+  $("#altaList").innerHTML = sorted.length
+    ? sorted.map((d, i) => `<div class="rank-row"><span class="rank-pos">${i + 1}º</span>
+        <span>${OBJECTIVES[d.objective]?.emoji || ""} ${esc(d.title || OBJECTIVES[d.objective]?.question || "Duelo")}
+        <small class="muted">· ${d.totalVotes} voto(s)${isHighlighted(d) ? " · ⭐ destaque" : ""}</small></span></div>`).join("")
+      + sorted.map((d) => duelCard(d)).join("")
+    : emptyState("🔥", "Nada em alta ainda", "Quando os duelos receberem votos, o ranking aparece aqui.");
+}
+function renderMyDuels() {
+  const el = $("#myDuelsList");
+  if (!user) {
+    el.innerHTML = emptyState("🖼️", "Entre para ver seus duelos",
+      "Crie sua conta gratuita para publicar fotos e ver o resultado com as notas.")
+      + `<button class="primary-btn" type="button" data-open-auth>Criar conta / Entrar</button>`;
+    return;
+  }
+  const mine = duels.filter((d) => d.owner_id === user.id);
+  el.innerHTML = mine.length
+    ? mine.map((d) => duelCard(d, { showResult: true })).join("")
+    : emptyState("🖼️", "Você ainda não criou um duelo",
+        "Toque em Criar, escolha o objetivo e coloque de 2 a 4 fotos.");
+}
+$("#refreshArena").addEventListener("click", async () => { await loadDuels(); toast("Arena atualizada."); });
+
+/* ---------- Votar / motivo / destacar (via RPC no servidor) ---------- */
+document.addEventListener("click", async (e) => {
+  const voteBtn = e.target.closest("[data-vote]");
+  if (voteBtn) return castVote(voteBtn.dataset.vote, voteBtn.dataset.photo, null);
+
+  const reasonBtn = e.target.closest("[data-reason]");
+  if (reasonBtn) {
+    const my = myVotes.get(reasonBtn.dataset.duel);
+    if (my) return castVote(reasonBtn.dataset.duel, my.photo_id, reasonBtn.dataset.reason);
+  }
+  const shareBtn = e.target.closest("[data-share-result]");
+  if (shareBtn) return shareResultCard(shareBtn.dataset.shareResult);
+
+  const hlBtn = e.target.closest("[data-highlight]");
+  if (hlBtn) return highlightDuel(hlBtn.dataset.duel, hlBtn.dataset.highlight);
+
+  const reportBtn = e.target.closest("[data-report]");
+  if (reportBtn) return openReport(reportBtn.dataset.report);
+
+  const commentsBtn = e.target.closest("[data-comments]");
+  if (commentsBtn) return toggleComments(commentsBtn.dataset.comments);
+});
+async function castVote(duelId, photoId, reason) {
+  if (!requireLogin("votar e ganhar moedas")) return;
+  const { data, error } = await sb.rpc("cast_vote", {
+    p_duel_id: duelId, p_photo_id: photoId, p_reason: reason,
+  });
+  if (error) return toast(friendlyError(error, "Não consegui registrar o voto."), true);
+  if (data?.coins_earned > 0) toast(`Voto registrado! +${data.coins_earned} moeda(s) 🪙`);
+  else toast(reason ? "Motivo atualizado." : "Voto atualizado.");
+  await Promise.all([loadMyVotes(), loadProfileAndWallet()]);
+  await loadDuels();
+}
+async function highlightDuel(duelId, tier) {
+  if (!requireLogin("destacar seu duelo")) return;
+  const h = HIGHLIGHTS.find((x) => x.tier === tier);
+  if (wallet.balance < h.coins) {
+    toast(`Faltam moedas: ${h.name} custa ${h.coins} e seu saldo é ${wallet.balance}. Vote mais ou compre moedas.`, true);
+    openStore();
+    return;
+  }
+  if (!confirm(`Destacar por ${h.label} gastando ${h.coins} moedas?`)) return;
+  const { error } = await sb.rpc("highlight_duel", { p_duel_id: duelId, p_tier: tier });
+  if (error) return toast(friendlyError(error, "Não consegui destacar o duelo."), true);
+  toast(`⭐ Duelo destacado por ${h.label}!`);
+  await loadProfileAndWallet();
+  await loadDuels();
+}
+
+/* ---------- Comentários ---------- */
+async function toggleComments(duelId) {
+  const boxes = $$(`[data-comments-box="${duelId}"]`);
+  if (!boxes.length) return;
+  if (openComments.has(duelId)) {
+    openComments.delete(duelId);
+    boxes.forEach((b) => b.classList.add("hidden"));
+    return;
+  }
+  openComments.add(duelId);
+  boxes.forEach((b) => { b.classList.remove("hidden"); b.innerHTML = `<p class="muted">Carregando comentários…</p>`; });
+  const box = { set innerHTML(html) { boxes.forEach((b) => { b.innerHTML = html; }); } };
+  const { data, error } = await sb.from("comments")
+    .select("*, profiles:author_id(display_name)")
+    .eq("duel_id", duelId).order("created_at", { ascending: true }).limit(100);
+  if (error) { box.innerHTML = `<p class="muted">${esc(friendlyError(error))}</p>`; return; }
+  const list = (data || []).map((c) =>
+    `<div class="comment"><strong>${esc(c.profiles?.display_name || "Alguém")}</strong> ${esc(c.body)}</div>`).join("")
+    || `<p class="muted">Nenhum comentário ainda. Seja a primeira pessoa!</p>`;
+  box.innerHTML = `${list}
+    <form class="comment-form" data-comment-form="${duelId}">
+      <input type="text" maxlength="500" placeholder="Comentar e ganhar 1 moeda…" required>
+      <button class="primary-btn" type="submit">Enviar</button>
+    </form>`;
+}
+document.addEventListener("submit", async (e) => {
+  const form = e.target.closest("[data-comment-form]");
+  if (!form) return;
+  e.preventDefault();
+  if (!requireLogin("comentar e ganhar moeda")) return;
+  const input = form.querySelector("input");
+  const body = input.value.trim();
+  if (!body) return;
+  const { data, error } = await sb.rpc("add_comment", {
+    p_duel_id: form.dataset.commentForm, p_body: body,
+  });
+  if (error) return toast(friendlyError(error, "Não consegui comentar."), true);
+  toast(`Comentário publicado! +${data?.coins_earned ?? 1} moeda 🪙`);
+  openComments.delete(form.dataset.commentForm);
+  await loadProfileAndWallet();
+  toggleComments(form.dataset.commentForm);
+});
+
+/* ---------- Criar duelo ---------- */
+function renderCreateGate() {
+  $("#createGate").classList.toggle("hidden", !!user);
+  $("#createForm").classList.toggle("hidden", !user);
+}
+function updateQuestionPreview() {
+  const obj = document.querySelector('input[name="objective"]:checked')?.value || "instagram";
+  $("#questionPreview").textContent = "Quem votar vai responder: “" + OBJECTIVES[obj].question + "”";
+}
+$$('input[name="objective"]').forEach((r) => r.addEventListener("change", updateQuestionPreview));
+$("#duelFiles").addEventListener("change", (e) => {
+  const files = [...e.target.files].slice(0, 4);
+  $("#filePreview").innerHTML = files.map((f) =>
+    `<img src="${URL.createObjectURL(f)}" alt="Prévia da foto">`).join("");
+});
+$("#createForm").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  if (!requireLogin("criar seu duelo")) return;
+  const objective = document.querySelector('input[name="objective"]:checked').value;
+  const title = $("#duelTitle").value.trim();
+  const files = [...$("#duelFiles").files];
+  if (files.length < 2 || files.length > 4)
+    return toast("Escolha de 2 a 4 fotos para o duelo.", true);
+  if (files.some((f) => f.size > 5 * 1024 * 1024))
+    return toast("Cada foto pode ter no máximo 5 MB.", true);
+
+  const btn = $("#createSubmit"); btn.disabled = true; btn.textContent = "Publicando…";
+  try {
+    const { data: duel, error: dErr } = await sb.from("duels")
+      .insert({ owner_id: user.id, objective, title: title || null })
+      .select().single();
+    if (dErr) throw dErr;
+
+    const photoRows = [];
+    for (let i = 0; i < files.length; i++) {
+      const ext = (files[i].name.split(".").pop() || "jpg").toLowerCase().replace(/[^a-z0-9]/g, "") || "jpg";
+      const path = `${user.id}/${duel.id}/${i + 1}-${Date.now()}.${ext}`;
+      const { error: upErr } = await sb.storage.from("duel-photos")
+        .upload(path, files[i], { contentType: files[i].type || "image/jpeg" });
+      if (upErr) throw upErr;
+      photoRows.push({ duel_id: duel.id, storage_path: path, position: i });
+    }
+    const { error: pErr } = await sb.from("duel_photos").insert(photoRows);
+    if (pErr) throw pErr;
+
+    toast("Duelo publicado! 🎉 Agora é só esperar os votos.");
+    e.target.reset(); $("#filePreview").innerHTML = ""; updateQuestionPreview();
+    await loadDuels();
+    showView("meus");
+  } catch (err) {
+    toast(friendlyError(err, "Não consegui publicar o duelo."), true);
+  } finally {
+    btn.disabled = false; btn.textContent = "Publicar duelo";
+  }
+});
+
+/* ---------- Perfil / carteira / loja ---------- */
+function renderProfile() {
+  const el = $("#profileContent");
+  if (!user) {
+    el.innerHTML = emptyState("👤", "Você ainda não entrou",
+      "Crie sua conta gratuita para votar, ganhar moedas e criar duelos.")
+      + `<button class="primary-btn" type="button" data-open-auth>Criar conta / Entrar</button>
+         <div class="profile-actions">
+           <button class="secondary-btn" type="button" id="openNewsBtn">✨ Novidades da qualvai.</button>
+           <button class="secondary-btn" type="button" id="openNewsBtn">✨ Novidades da qualvai.</button>
+          <button class="secondary-btn" type="button" id="replayWelcome">👋 Rever mensagem de boas-vindas</button>
+         </div>`;
+  } else {
+    el.innerHTML = `
+      <div class="card">
+        <h3 style="margin:0">${esc(profile?.display_name || "Você")}</h3>
+        <p class="muted" style="margin:4px 0 0">${esc(user.email || "")}</p>
+        <div class="wallet-grid">
+          <div class="wallet-stat"><div class="value">🪙 ${wallet.balance}</div><small>Saldo de moedas</small></div>
+          <div class="wallet-stat"><div class="value">Nível ${wallet.level}</div><small>100 moedas ganhas = 1 nível</small></div>
+          <div class="wallet-stat"><div class="value">${wallet.earned}</div><small>Moedas ganhas votando/comentando</small></div>
+          <div class="wallet-stat"><div class="value">${wallet.spent}</div><small>Moedas gastas em destaque</small></div>
+        </div>
+        <p class="muted small">Como ganhar: 2 por voto · +1 por motivo · 1 por comentário.
+        Como gastar: destacar seu duelo (30/50/120). Gastar não baixa seu nível.</p>
+        <div class="profile-actions">
+          <button class="primary-btn" type="button" id="openStoreBtn">🪙 Comprar moedas</button>
+          <button class="secondary-btn" type="button" id="openFeedbackBtn">📣 Feedback: sugestões e reclamações</button>
+          <button class="secondary-btn" type="button" id="openNewsBtn">✨ Novidades da qualvai.</button>
+           <button class="secondary-btn" type="button" id="replayWelcome">👋 Rever mensagem de boas-vindas</button>
+          <button class="secondary-btn" type="button" id="signOutBtn">Sair da conta</button>
+        </div>
+      </div>`;
+  }
+  $("#replayWelcome")?.addEventListener("click", () => openModal("#welcomeModal"));
+  $("#openNewsBtn")?.addEventListener("click", openNews);
+  $("#openStoreBtn")?.addEventListener("click", openStore);
+  $("#openFeedbackBtn")?.addEventListener("click", () => openModal("#feedbackModal"));
+  $("#signOutBtn")?.addEventListener("click", signOut);
+}
+function openStore() {
+  $("#storePackages").innerHTML = PACKAGES.map((p) => `
+    <div class="package">
+      <div class="coins">🪙 ${p.coins}</div>
+      <div class="info"><strong>${p.price}</strong><small>via Mercado Pago · cai automaticamente</small></div>
+      <div class="package-actions">
+        <button type="button" class="pay-link" data-buy="${p.coins}">Pagar ${p.price} no Mercado Pago</button>
+      </div>
+    </div>`).join("");
+  openModal("#storeModal");
+}
+document.addEventListener("click", async (e) => {
+  const btn = e.target.closest("[data-buy]");
+  if (!btn) return;
+  if (!requireLogin("comprar moedas")) return;
+  const coins = Number(btn.dataset.buy);
+  const originalText = btn.textContent;
+  btn.disabled = true;
+  btn.textContent = "Abrindo o Mercado Pago…";
+  try {
+    const { data: sessionData } = await sb.auth.getSession();
+    const accessToken = sessionData.session?.access_token;
+    if (!accessToken) throw new Error("Sua sessão expirou. Entre de novo e tente outra vez.");
+    const res = await fetch(CHECKOUT_URL, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "apikey": SUPABASE_PUBLISHABLE_KEY,
+        "Authorization": "Bearer " + accessToken,
+      },
+      body: JSON.stringify({ coins }),
+    });
+    const data = await res.json().catch(() => null);
+    if (!res.ok || !data?.init_point) {
+      throw new Error(data?.error || "Não consegui abrir o pagamento. Tente de novo.");
+    }
+    window.location.href = data.init_point;
+  } catch (err) {
+    btn.disabled = false;
+    btn.textContent = originalText;
+    toast(err?.message || "Não consegui abrir o pagamento. Tente de novo.", true);
+  }
+});
+
+/* Volta do Mercado Pago (?pagamento=sucesso|pendente|falha).
+   Quem credita as moedas é o webhook no servidor; aqui só avisamos
+   e recarregamos a carteira algumas vezes até o saldo atualizar. */
+function handlePaymentReturn() {
+  const params = new URLSearchParams(window.location.search);
+  const status = params.get("pagamento");
+  if (!status) return;
+  params.delete("pagamento");
+  const clean = window.location.pathname +
+    (params.toString() ? "?" + params.toString() : "") + window.location.hash;
+  window.history.replaceState(null, "", clean);
+
+  if (status === "sucesso") {
+    showView("perfil");
+    toast("✅ Pagamento recebido! Suas moedas caem em instantes.");
+    [3000, 7000, 12000].forEach((ms) => setTimeout(async () => {
+      await loadProfileAndWallet();
+      renderProfile();
+    }, ms));
+  } else if (status === "pendente") {
+    showView("perfil");
+    toast("⏳ Pagamento pendente. Assim que o Mercado Pago confirmar, as moedas caem automaticamente.");
+  } else if (status === "falha") {
+    toast("Pagamento não concluído. Nenhuma moeda foi cobrada — tente de novo quando quiser.", true);
+  }
+}
+
+/* ---------- Feedback ---------- */
+$("#feedbackBtn").addEventListener("click", () => openModal("#feedbackModal"));
+$("#feedbackForm").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const rating = $("#feedbackRating").value;
+  const { error } = await sb.from("feedback").insert({
+    user_id: user?.id || null,
+    type: $("#feedbackType").value,
+    topic: $("#feedbackTopic").value,
+    rating: rating ? Number(rating) : null,
+    message: $("#feedbackMessage").value.trim(),
+  });
+  if (error) return toast(friendlyError(error, "Não consegui enviar o feedback."), true);
+  e.target.reset(); closeModal("#feedbackModal");
+  toast("Feedback enviado. Obrigado! 💬");
+});
+
+/* ---------- Início ---------- */
+async function init() {
+  updateQuestionPreview();
+  maybeShowWelcome();
+  maybeShowNews();
+  if (!window.supabase) {
+    showSetupBanner();
+    $("#arenaList").innerHTML = emptyState("📡", "Sem conexão com o servidor",
+      "Confira sua internet e recarregue a página.");
+    return;
+  }
+  sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+  const { data } = await sb.auth.getSession();
+  user = data.session?.user || null;
+  sb.auth.onAuthStateChange(async (_event, session) => {
+    user = session?.user || null;
+    await Promise.all([loadProfileAndWallet(), loadMyVotes()]);
+    renderCreateGate(); renderProfile();
+    await loadDuels();
+  });
+  await Promise.all([loadProfileAndWallet(), loadMyVotes()]);
+  renderCreateGate(); renderProfile();
+  await loadDuels();
+  handlePaymentReturn();
+}
+init();
+
+/* ---------- Denúncias e textos legais ---------- */
+const REPORT_REASONS = [
+  ["foto_impropria", "Foto imprópria ou nudez"],
+  ["menor_de_idade", "Pessoa menor de idade"],
+  ["foto_de_outra_pessoa", "Foto de outra pessoa sem permissão"],
+  ["ofensivo", "Conteúdo ofensivo"],
+  ["spam", "Spam ou propaganda"],
+  ["outro", "Outro motivo"],
+];
+function openReport(duelId) {
+  if (!requireLogin("denunciar")) return;
+  document.querySelector("#reportPreview")?.remove();
+  const wrap = document.createElement("div");
+  wrap.id = "reportPreview";
+  wrap.className = "modal-backdrop";
+  wrap.innerHTML = `
+    <div class="modal">
+      <button class="modal-close" type="button" id="reportClose" aria-label="Fechar">✕</button>
+      <h2>🚩 Denunciar duelo</h2>
+      <p class="muted">Escolha o motivo. Com 3 denúncias de pessoas diferentes, o duelo sai da Arena até ser revisado.</p>
+      <label class="field"><span>Motivo</span>
+        <select id="reportReason">${REPORT_REASONS.map(([v, l]) => `<option value="${v}">${l}</option>`).join("")}</select>
+      </label>
+      <label class="field"><span>Detalhes (opcional)</span>
+        <input type="text" id="reportDetails" maxlength="500" placeholder="Conte um pouco mais, se quiser">
+      </label>
+      <button type="button" class="primary-btn" id="reportSubmit">Enviar denúncia</button>
+    </div>`;
+  document.body.appendChild(wrap);
+  const close = () => wrap.remove();
+  wrap.querySelector("#reportClose").addEventListener("click", close);
+  wrap.addEventListener("click", (e) => { if (e.target === wrap) close(); });
+  wrap.querySelector("#reportSubmit").addEventListener("click", async () => {
+    const btn = wrap.querySelector("#reportSubmit");
+    btn.disabled = true; btn.textContent = "Enviando…";
+    const { data, error } = await sb.rpc("report_duel", {
+      p_duel_id: duelId,
+      p_reason: wrap.querySelector("#reportReason").value,
+      p_details: wrap.querySelector("#reportDetails").value || null,
+    });
+    if (error) { btn.disabled = false; btn.textContent = "Enviar denúncia";
+      return toast(friendlyError(error, "Não consegui enviar a denúncia."), true); }
+    close();
+    toast(data?.hidden
+      ? "Denúncia enviada. O duelo saiu da Arena até ser revisado. Obrigado! 🚩"
+      : "Denúncia enviada. Obrigado por ajudar a cuidar da qualvai.! 🚩");
+    await loadDuels();
+  });
+}
+const LEGAL_TEXTS = {
+  termos: { title: "Termos de Uso", body: `
+    <p><strong>1. O que é a qualvai.</strong> Um aplicativo de duelos de fotos: você publica de 2 a 4 fotos, escolhe um objetivo (Instagram, Facebook, WhatsApp, namoro ou trabalho) e outras pessoas votam na melhor foto.</p>
+    <p><strong>2. Idade mínima.</strong> Você precisa ter 18 anos ou mais para criar conta e usar a qualvai.</p>
+    <p><strong>3. Suas fotos.</strong> Publique apenas fotos suas ou que você tenha permissão para publicar. É proibido publicar fotos de menores de idade, nudez ou conteúdo sexual, conteúdo ofensivo, discriminatório, violento ou ilegal, e fotos de outras pessoas sem permissão.</p>
+    <p><strong>4. Denúncias e moderação.</strong> Qualquer usuário pode denunciar um duelo. Com 3 denúncias de pessoas diferentes, o duelo sai da Arena até ser revisado. Podemos esconder ou remover duelos, fotos e comentários que violem estes termos, e suspender contas reincidentes.</p>
+    <p><strong>5. Moedas.</strong> Moedas são ganhas votando, marcando o motivo do voto e comentando, e servem para destacar seu duelo. Pacotes de moedas podem ser comprados pelo Mercado Pago e só são liberados após a confirmação do pagamento. Moedas não têm valor em dinheiro, não podem ser trocadas por dinheiro e não são transferíveis entre contas.</p>
+    <p><strong>6. Sua conta.</strong> Você é responsável pela sua senha e pelo que publica. Não use a qualvai. para spam, golpes ou para prejudicar outras pessoas.</p>
+    <p><strong>7. Mudanças.</strong> Estes termos podem ser atualizados; o uso contínuo do aplicativo significa concordância com a versão vigente.</p>
+    <p class="muted small">Última atualização: dezembro de 2026.</p>` },
+  privacidade: { title: "Política de Privacidade", body: `
+    <p><strong>Dados que coletamos.</strong> Nome de exibição, e-mail e senha (guardada de forma protegida pelo serviço de autenticação), fotos que você publica, votos, motivos, comentários, denúncias, feedback e registros de moedas e compras.</p>
+    <p><strong>Para que usamos.</strong> Para o aplicativo funcionar: mostrar duelos, contar votos, calcular notas, creditar moedas, destacar duelos, confirmar pagamentos e moderar denúncias.</p>
+    <p><strong>Fotos públicas.</strong> As fotos dos duelos são públicas para quem usa a qualvai. — qualquer pessoa pode vê-las na Arena. Não publique fotos que você não quer que outras pessoas vejam.</p>
+    <p><strong>Pagamentos.</strong> Compras de moedas são processadas pelo Mercado Pago; não guardamos dados do seu cartão. Guardamos apenas o registro da compra (pacote, valor e confirmação) para creditar suas moedas.</p>
+    <p><strong>Compartilhamento.</strong> Não vendemos seus dados. Usamos serviços de infraestrutura (hospedagem, banco de dados e pagamentos) apenas para operar o aplicativo.</p>
+    <p><strong>Seus direitos.</strong> Você pode pedir a exclusão da sua conta e dos seus dados, e tirar dúvidas sobre privacidade, pelo canal de feedback do aplicativo (botão de megafone) ou falando com o responsável pela qualvai.</p>
+    <p class="muted small">Última atualização: dezembro de 2026.</p>` },
+};
+function openLegal(kind) {
+  const t = LEGAL_TEXTS[kind] || LEGAL_TEXTS.termos;
+  $("#legalTitle").textContent = t.title;
+  $("#legalBody").innerHTML = t.body;
+  openModal("#legalModal");
+}
+document.addEventListener("click", (e) => {
+  const link = e.target.closest("[data-open-legal]");
+  if (link) { e.preventDefault(); openLegal(link.dataset.openLegal); }
+});
+
+</script>
+</body>
+</html>
